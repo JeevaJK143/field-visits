@@ -7,7 +7,8 @@ ThemeData buildTheme() {
     useMaterial3: true,
     colorScheme: scheme,
     appBarTheme: AppBarTheme(
-      backgroundColor: scheme.surface,
+      backgroundColor: scheme.primary,
+      foregroundColor: scheme.onPrimary,
       scrolledUnderElevation: 0,
       centerTitle: false,
     ),
@@ -19,15 +20,12 @@ ThemeData buildTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide.none,
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: scheme.primary, width: 2),
-      ),
+      fillColor: scheme.surface,
+      border: _outline(scheme.outline),
+      enabledBorder: _outline(scheme.outline),
+      focusedBorder: _outline(scheme.primary, width: 2),
+      errorBorder: _outline(scheme.error),
+      focusedErrorBorder: _outline(scheme.error, width: 2),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
@@ -39,3 +37,9 @@ ThemeData buildTheme() {
     floatingActionButtonTheme: FloatingActionButtonThemeData(shape: rounded),
   );
 }
+
+OutlineInputBorder _outline(Color color, {double width = 1}) =>
+    OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: color, width: width),
+    );

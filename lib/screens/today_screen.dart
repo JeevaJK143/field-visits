@@ -21,8 +21,9 @@ class TodayScreen extends StatelessWidget {
             const Text("Today's visits"),
             Text(
               dateLabel(DateTime.now()),
-              style: text.bodySmall
-                  ?.copyWith(color: Theme.of(context).colorScheme.outline),
+              style: text.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.8),
+              ),
             ),
           ],
         ),
@@ -84,8 +85,9 @@ class _NetworkChip extends StatelessWidget {
         avatar: Icon(offline ? Icons.wifi_off : Icons.wifi, color: color, size: 18),
         label: Text(offline ? 'Offline' : 'Online'),
         labelStyle: TextStyle(color: color, fontWeight: FontWeight.w600),
-        side: BorderSide(color: color.withValues(alpha: 0.5)),
-        backgroundColor: color.withValues(alpha: 0.08),
+        // Solid light background so the green/red stays readable on the blue app bar.
+        side: BorderSide.none,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         shape: const StadiumBorder(),
       ),
     );
