@@ -22,6 +22,7 @@ Future<void> main() async {
   runApp(ChangeNotifierProvider.value(
     value: controller,
     child: MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Field Visits',
       theme: buildTheme(),
       home: const TodayScreen(),
