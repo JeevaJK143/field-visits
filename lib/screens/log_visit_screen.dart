@@ -30,19 +30,17 @@ class _LogVisitScreenState extends State<LogVisitScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     await context.read<VisitsController>().logVisit(
-          shopName: _shop.text.trim(),
-          outcome: _outcome,
-          note: _note.text.trim(),
-        );
+      shopName: _shop.text.trim(),
+      outcome: _outcome,
+      note: _note.text.trim(),
+    );
     if (mounted) Navigator.of(context).pop();
   }
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final label = Theme.of(context)
-        .textTheme
-        .titleSmall
+    final label = Theme.of(context).textTheme.titleSmall
         ?.copyWith(color: scheme.onSurfaceVariant);
     return Scaffold(
       appBar: AppBar(title: const Text('Log a visit')),
@@ -63,8 +61,9 @@ class _LogVisitScreenState extends State<LogVisitScreen> {
                 hintText: 'Shop name',
                 prefixIcon: Icon(Icons.storefront_outlined),
               ),
-              validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Enter the shop name' : null,
+              validator: (v) => (v == null || v.trim().isEmpty)
+                  ? 'Enter the shop name'
+                  : null,
             ),
             const SizedBox(height: 24),
             Text('Outcome', style: label),
@@ -72,9 +71,7 @@ class _LogVisitScreenState extends State<LogVisitScreen> {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: [
-                for (final o in outcomes) _outcomeChip(o),
-              ],
+              children: [for (final o in outcomes) _outcomeChip(o)],
             ),
             const SizedBox(height: 24),
             Text('Note', style: label),
@@ -98,7 +95,11 @@ class _LogVisitScreenState extends State<LogVisitScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.offline_pin_outlined, size: 16, color: scheme.outline),
+                Icon(
+                  Icons.offline_pin_outlined,
+                  size: 16,
+                  color: scheme.outline,
+                ),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(

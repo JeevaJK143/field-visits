@@ -24,7 +24,6 @@ class VisitsController extends ChangeNotifier {
 
   bool get offline => _api.offline;
 
-  /// Called once at app start: load from disk, sync now, then every 30s.
   Future<void> start() async {
     await refresh();
     _timer = Timer.periodic(retryInterval, (_) => syncNow());
@@ -39,20 +38,20 @@ class VisitsController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Saves locally first (this is what makes the visit safe), then tries to
-  /// sync in the background. The form never waits on the network.
   Future<void> logVisit({
     required String shopName,
     required String outcome,
     required String note,
   }) async {
-    await _repo.insert(Visit(
-      id: const Uuid().v4(),
-      shopName: shopName,
-      outcome: outcome,
-      note: note,
-      createdAt: DateTime.now(),
-    ));
+    await _repo.insert(
+      Visit(
+        id: const Uuid().v4(),
+        shopName: shopName,
+        outcome: outcome,
+        note: note,
+        createdAt: DateTime.now(),
+      ),
+    );
     await refresh();
     unawaited(syncNow());
   }

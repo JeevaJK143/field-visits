@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 ThemeData buildTheme() {
   final scheme = ColorScheme.fromSeed(seedColor: const Color(0xFF1B5E8C));
-  final rounded = RoundedRectangleBorder(borderRadius: BorderRadius.circular(16));
+  final rounded = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(16),
+  );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,

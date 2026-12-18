@@ -4,18 +4,17 @@ import '../models/visit.dart';
 
 class SyncException implements Exception {
   SyncException(this.message);
+
   final String message;
+
   @override
   String toString() => message;
 }
 
-/// What the app needs from a backend: upload one visit, throw on failure.
 abstract class SyncApi {
   Future<void> upload(Visit visit);
 }
 
-/// Stand-in for a real server. Slow, sometimes fails, and can be switched
-/// fully offline from the app bar to simulate "no signal".
 class FakeSyncApi implements SyncApi {
   FakeSyncApi({
     this.failureRate = 0.3,
@@ -29,8 +28,6 @@ class FakeSyncApi implements SyncApi {
 
   bool offline = false;
 
-  /// The "server" store, keyed by visit id. Re-uploading the same id
-  /// overwrites rather than duplicates (idempotent).
   final Map<String, Visit> received = {};
 
   @override

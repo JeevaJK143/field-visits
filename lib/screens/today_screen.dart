@@ -22,13 +22,17 @@ class TodayScreen extends StatelessWidget {
             Text(
               dateLabel(DateTime.now()),
               style: text.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.8),
+                color: Theme.of(context).colorScheme.onPrimary
+                    .withValues(alpha: 0.8),
               ),
             ),
           ],
         ),
         actions: [
-          _NetworkChip(offline: c.offline, onToggle: () => c.setOffline(!c.offline)),
+          _NetworkChip(
+            offline: c.offline,
+            onToggle: () => c.setOffline(!c.offline),
+          ),
           const SizedBox(width: 12),
         ],
       ),
@@ -41,7 +45,8 @@ class TodayScreen extends StatelessWidget {
             if (c.offline)
               const _Banner(
                 icon: Icons.cloud_off,
-                text: "You're offline. Visits are saved on this phone "
+                text:
+                    "You're offline. Visits are saved on this phone "
                     'and will sync when you are back online.',
               ),
             _SummaryCard(visits: c.today, syncing: c.syncing),
@@ -49,7 +54,8 @@ class TodayScreen extends StatelessWidget {
               _Banner(
                 icon: Icons.history,
                 error: true,
-                text: '${c.olderUnsynced} older '
+                text:
+                    '${c.olderUnsynced} older '
                     'visit${c.olderUnsynced == 1 ? '' : 's'} not synced yet, still retrying',
               ),
             if (c.today.isEmpty) const _EmptyState(),
@@ -58,9 +64,8 @@ class TodayScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => const LogVisitScreen()),
-        ),
+        onPressed: () => Navigator.of(context)
+            .push(MaterialPageRoute(builder: (_) => const LogVisitScreen())),
         icon: const Icon(Icons.add_location_alt_outlined),
         label: const Text('Log visit'),
       ),
@@ -68,9 +73,9 @@ class TodayScreen extends StatelessWidget {
   }
 }
 
-/// Simulates losing signal. Tapping it flips the fake API offline/online.
 class _NetworkChip extends StatelessWidget {
   const _NetworkChip({required this.offline, required this.onToggle});
+
   final bool offline;
   final VoidCallback onToggle;
 
@@ -78,14 +83,18 @@ class _NetworkChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = offline ? Colors.red.shade700 : Colors.green.shade700;
     return Tooltip(
-      message: 'Tap to simulate ${offline ? 'getting signal back' : 'losing signal'}',
+      message:
+          'Tap to simulate ${offline ? 'getting signal back' : 'losing signal'}',
       child: ActionChip(
         key: const Key('offline-toggle'),
         onPressed: onToggle,
-        avatar: Icon(offline ? Icons.wifi_off : Icons.wifi, color: color, size: 18),
+        avatar: Icon(
+          offline ? Icons.wifi_off : Icons.wifi,
+          color: color,
+          size: 18,
+        ),
         label: Text(offline ? 'Offline' : 'Online'),
         labelStyle: TextStyle(color: color, fontWeight: FontWeight.w600),
-        // Solid light background so the green/red stays readable on the blue app bar.
         side: BorderSide.none,
         backgroundColor: Theme.of(context).colorScheme.surface,
         shape: const StadiumBorder(),
@@ -96,6 +105,7 @@ class _NetworkChip extends StatelessWidget {
 
 class _Banner extends StatelessWidget {
   const _Banner({required this.icon, required this.text, this.error = false});
+
   final IconData icon;
   final String text;
   final bool error;
@@ -108,12 +118,17 @@ class _Banner extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Row(
         children: [
           Icon(icon, color: fg, size: 20),
           const SizedBox(width: 12),
-          Expanded(child: Text(text, style: TextStyle(color: fg))),
+          Expanded(
+            child: Text(text, style: TextStyle(color: fg)),
+          ),
         ],
       ),
     );
@@ -122,6 +137,7 @@ class _Banner extends StatelessWidget {
 
 class _SummaryCard extends StatelessWidget {
   const _SummaryCard({required this.visits, required this.syncing});
+
   final List<Visit> visits;
   final bool syncing;
 
@@ -134,14 +150,14 @@ class _SummaryCard extends StatelessWidget {
     final (IconData icon, String line, Color color) = syncing
         ? (Icons.sync, 'Syncing…', scheme.primary)
         : waiting > 0
-            ? (
-                Icons.schedule,
-                '$waiting waiting · pull down to retry now',
-                Colors.orange.shade800
-              )
-            : visits.isEmpty
-                ? (Icons.cloud_queue, 'Nothing to sync yet', scheme.outline)
-                : (Icons.cloud_done, 'Everything is synced', Colors.green.shade700);
+        ? (
+            Icons.schedule,
+            '$waiting waiting · pull down to retry now',
+            Colors.orange.shade800,
+          )
+        : visits.isEmpty
+        ? (Icons.cloud_queue, 'Nothing to sync yet', scheme.outline)
+        : (Icons.cloud_done, 'Everything is synced', Colors.green.shade700);
 
     return Card(
       color: scheme.primaryContainer,
@@ -188,6 +204,7 @@ class _SummaryCard extends StatelessWidget {
 
 class _Stat extends StatelessWidget {
   const _Stat({required this.value, required this.label});
+
   final int value;
   final String label;
 
@@ -201,9 +218,9 @@ class _Stat extends StatelessWidget {
           Text(
             '$value',
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: scheme.onPrimaryContainer,
-                ),
+              fontWeight: FontWeight.w700,
+              color: scheme.onPrimaryContainer,
+            ),
           ),
           Text(label, style: TextStyle(color: scheme.onPrimaryContainer)),
         ],
@@ -224,11 +241,15 @@ class _EmptyState extends StatelessWidget {
         children: [
           Icon(Icons.storefront_outlined, size: 64, color: scheme.outline),
           const SizedBox(height: 12),
-          Text('No visits yet today',
-              style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            'No visits yet today',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 4),
-          Text('Tap "Log visit" after each shop.',
-              style: TextStyle(color: scheme.outline)),
+          Text(
+            'Tap "Log visit" after each shop.',
+            style: TextStyle(color: scheme.outline),
+          ),
         ],
       ),
     );
@@ -237,6 +258,7 @@ class _EmptyState extends StatelessWidget {
 
 class _VisitCard extends StatelessWidget {
   const _VisitCard({required this.visit});
+
   final Visit visit;
 
   @override
@@ -264,9 +286,7 @@ class _VisitCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           visit.shopName,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
+                          style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(fontWeight: FontWeight.w600),
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -277,7 +297,10 @@ class _VisitCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     '${visit.outcome} · ${timeLabel(visit.createdAt)}',
-                    style: TextStyle(color: outcomeColor, fontWeight: FontWeight.w500),
+                    style: TextStyle(
+                      color: outcomeColor,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                   if (visit.note.isNotEmpty) ...[
                     const SizedBox(height: 6),
@@ -288,12 +311,16 @@ class _VisitCard extends StatelessWidget {
                       style: TextStyle(color: scheme.onSurfaceVariant),
                     ),
                   ],
-                  if (visit.status == SyncStatus.failed && visit.lastError != null) ...[
+                  if (visit.status == SyncStatus.failed &&
+                      visit.lastError != null) ...[
                     const SizedBox(height: 6),
                     Text(
                       '${visit.lastError} · will retry (${visit.attempts} '
                       'attempt${visit.attempts == 1 ? '' : 's'})',
-                      style: TextStyle(color: Colors.red.shade700, fontSize: 12),
+                      style: TextStyle(
+                        color: Colors.red.shade700,
+                        fontSize: 12,
+                      ),
                     ),
                   ],
                 ],
@@ -308,6 +335,7 @@ class _VisitCard extends StatelessWidget {
 
 class _StatusPill extends StatelessWidget {
   const _StatusPill({required this.status});
+
   final SyncStatus status;
 
   @override
@@ -324,8 +352,14 @@ class _StatusPill extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: color),
           const SizedBox(width: 4),
-          Text(label,
-              style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600)),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ],
       ),
     );
