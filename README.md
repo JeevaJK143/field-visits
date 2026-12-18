@@ -4,6 +4,15 @@ A small Flutter app for a field agent who logs shop visits on a phone with patch
 You can log a visit and see today's visits. Every visit is saved on the phone first and
 synced to a (fake) server in the background, and failed syncs are retried until they go through.
 
+## Screenshots
+
+Taken on an Android emulator (API 37).
+
+| Today's visits | Log a visit | Saved while offline |
+| --- | --- | --- |
+| <img src="docs/screenshots/1-today.png" width="250" alt="Today screen: summary card and four synced visits"> | <img src="docs/screenshots/2-log-visit.png" width="250" alt="Log visit form with shop name, outcome chips and note"> | <img src="docs/screenshots/3-offline.png" width="250" alt="Offline: banner, and the new visit marked Not synced with the reason and attempt count"> |
+| Every visit synced. | Outcome is one tap. | The visit is kept on the phone, marked **Not synced**, and retried. Going back online synced it (first screenshot). |
+
 ## Run it
 
 Needs the Flutter SDK (built with 3.50, Dart 3.14) and an Android emulator or device.
