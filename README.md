@@ -10,11 +10,12 @@ Needs the Flutter SDK (built with 3.50, Dart 3.14) and an Android emulator or de
 
 ```sh
 flutter run        # with an emulator running
-flutter test       # sync + retry test, runs on the host, no emulator needed
+flutter test       # 2 tests (sync/retry, persistence); run on the host, no emulator needed
 ```
 
 sqflite doesn't run on Flutter web or desktop, so use an Android emulator
-(`flutter emulators --launch <id>`), an Android device, or the iOS simulator.
+(`flutter emulators --launch <id>`) or an Android device. The iOS project is there too,
+but I only tested on Android.
 
 ### Try the offline path
 
@@ -24,28 +25,30 @@ sqflite doesn't run on Flutter web or desktop, so use an Android emulator
 4. Tap the chip back to Online, or pull to refresh. The visit shows **Synced**.
 
 Even when online, the fake server fails about 30% of uploads, so you will
-also see failures and retries without touching the toggle. To change that:
+also see failures and retries without touching the chip. To change that:
 `flutter run --dart-define=FAILURE_RATE=0` (never fails) or `=1` (always fails).
 
 ## Design
 
 ```
 lib/
+  main.dart                    wires the database, fake API, sync service and controller together
   models/visit.dart            Visit + SyncStatus (pending | synced | failed)
   data/visit_repository.dart   sqflite: the only source of truth
   sync/sync_api.dart           SyncApi interface + FakeSyncApi (latency, 30% failures, offline switch)
   sync/sync_service.dart       uploads every unsynced row, records success/failure
   state/visits_controller.dart ChangeNotifier: Today list, triggers, 30s timer
   screens/                     Today screen and Log visit form
+  ui/                          shared theme, outcome/status colours and icons
 ```
 
 - **Local first.** Saving writes to SQLite and returns. The form never waits on the network,
   so a visit is safe as soon as you press Save.
 - **Statuses.** A new visit is `pending`. The service uploads every row that isn't `synced`.
-  Success marks it `synced`. Failure marks it `failed` and saves the error message and the
-  attempt count. Nothing is ever deleted.
+  Success marks it `synced`. Failure marks it `failed` (shown as **Not synced**) and saves the
+  error message and the attempt count. Nothing is ever deleted.
 - **When it retries:** right after each save, on app start, every 30 seconds, on pull-to-refresh,
-  and when the offline toggle is switched back on.
+  and when the chip is switched back to Online.
 - **No duplicates.** Each visit's id is a UUID made on the phone and doubles as an idempotency key.
   If an upload reaches the server but the phone never hears back, the retry overwrites rather
   than duplicates (the fake server stores by id).
@@ -65,16 +68,24 @@ writes a visit to a database file, closes it and reopens it, and checks the visi
 and still waiting to sync.
 
 I also checked by hand on an Android emulator (API 37):
-- Saved a visit while offline and saw Failed. Killed and restarted the app: the visit was still there.
+- Saved a visit while offline and saw Not synced. Killed and restarted the app: the visit was still there.
 - With `FAILURE_RATE=0`, a visit saved offline synced by itself after a restart, with no
   interaction. That shows the start-up sync runs.
 - With the default 30% rate, pull-to-refresh retried a failed visit and it changed to Synced.
 
+## How I built it
+
+I used Claude Code as the coding agent (not Codex). I had it read the brief and propose a plan,
+then cut the plan down to fit an hour: three statuses only, a flat 30-second retry instead of
+backoff, no connectivity package, and no editing or deleting of visits. It then built the app,
+wrote the tests and checked the offline path on an emulator. After that I asked for a UI pass:
+a summary card, outcome icons, a coloured app bar and outlined form fields.
+
 ## Where I stopped
 
-The core is done. Not done: the photo stretch, a screen recording, and widget tests. The "N older visits unsynced" line works in code but I didn't test it by hand,
-because that needs a visit from an earlier day. The offline toggle isn't saved, so the app always
-starts online.
+The core is done. Not done: the photo stretch, a screen recording, and widget tests.
+The "N older visits unsynced" line works in code but I didn't test it by hand, because that needs
+a visit from an earlier day. The Online/Offline chip isn't saved, so the app always starts online.
 
 ## What I'd do next
 
