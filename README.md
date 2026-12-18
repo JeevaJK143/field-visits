@@ -18,10 +18,10 @@ sqflite doesn't run on Flutter web or desktop, so use an Android emulator
 
 ### Try the offline path
 
-1. Switch off the toggle in the app bar (the "network").
-2. Log a visit. It saves straight away and shows **Failed**.
+1. Tap the **Online** chip in the app bar so it reads **Offline** (this simulates losing signal).
+2. Log a visit. It saves straight away and shows **Not synced**, with the reason and attempt count.
 3. Kill the app and open it again. The visit is still there.
-4. Switch the toggle back on, or pull to refresh. The visit shows **Synced**.
+4. Tap the chip back to Online, or pull to refresh. The visit shows **Synced**.
 
 Even when online, the fake server fails about 30% of uploads, so you will
 also see failures and retries without touching the toggle. To change that:

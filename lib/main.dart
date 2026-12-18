@@ -6,6 +6,7 @@ import 'screens/today_screen.dart';
 import 'state/visits_controller.dart';
 import 'sync/sync_api.dart';
 import 'sync/sync_service.dart';
+import 'ui/theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,7 +23,7 @@ Future<void> main() async {
     value: controller,
     child: MaterialApp(
       title: 'Field Visits',
-      theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
+      theme: buildTheme(),
       home: const TodayScreen(),
     ),
   ));
